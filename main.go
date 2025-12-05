@@ -1,0 +1,26 @@
+package main
+
+import (
+	"flag"
+	"fmt"
+
+	aoc2025 "github.com/Thaaaii/aoc-go/2025"
+)
+
+var YearChooser = map[int]func(int) [2]any{
+	2025: aoc2025.GetSolution,
+}
+
+func main() {
+	year := flag.Int("year", 2015, "year")
+	day := flag.Int("day", 1, "day")
+	flag.Parse()
+
+	aoc, ok := YearChooser[*year]
+	if !ok {
+		fmt.Printf("solutions for year %d do not exist\n", *year)
+		return
+	}
+
+	fmt.Println(aoc(*day))
+}
