@@ -67,11 +67,12 @@ func solution2(ops []operation) int {
 	position := 50
 	result := 0
 	for _, op := range ops {
-		click := 100
+		// introduced to indicate how much distance is needed for a click
+		nextClick := 100
 		switch op.direction {
 		case 'L':
 			if position != 0 {
-				click = position
+				nextClick = position
 			}
 
 			position = (position - op.distance) % 100
@@ -81,13 +82,14 @@ func solution2(ops []operation) int {
 			}
 		case 'R':
 			if position != 0 {
-				click -= position
+				nextClick -= position
 			}
 			position = (position + op.distance) % 100
 		}
 
-		if op.distance >= click {
-			result += 1 + (op.distance-click)/100
+		if op.distance >= nextClick {
+			// 1 click plus all clicks that follow after from the leftover distance
+			result += 1 + (op.distance-nextClick)/100
 		}
 	}
 
