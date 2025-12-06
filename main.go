@@ -3,6 +3,7 @@ package main
 import (
 	"flag"
 	"fmt"
+	"time"
 
 	aoc2025 "github.com/Thaaaii/aoc-go/2025"
 )
@@ -22,5 +23,8 @@ func main() {
 		return
 	}
 
-	fmt.Println(aoc(*day))
+	now := time.Now()
+	result := aoc(*day)
+	fmt.Println("Execution time: ", time.Since(now))
+	fmt.Println(result)
 }
