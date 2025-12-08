@@ -38,3 +38,7 @@ func (b *Buffer) ReadLines() []string {
 func (b *Buffer) Split(separator string) []string {
 	return strings.Split(string(b.buffer), separator)
 }
+
+func (b *Buffer) Bytes() []byte {
+	return b.buffer
+}
