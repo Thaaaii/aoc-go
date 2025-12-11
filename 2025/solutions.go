@@ -8,6 +8,8 @@ import (
 	"github.com/Thaaaii/aoc-go/2025/day3"
 	"github.com/Thaaaii/aoc-go/2025/day4"
 	"github.com/Thaaaii/aoc-go/2025/day5"
+	"github.com/Thaaaii/aoc-go/2025/day8"
+	"github.com/Thaaaii/aoc-go/2025/day9"
 )
 
 var dayChooser = map[int]func() [2]any{
@@ -16,6 +18,8 @@ var dayChooser = map[int]func() [2]any{
 	3: day3.Solution,
 	4: day4.Solution,
 	5: day5.Solution,
+	8: day8.Solution,
+	9: day9.Solution,
 }
 
 func GetSolution(day int) [2]any {
