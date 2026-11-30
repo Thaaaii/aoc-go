@@ -1,0 +1,19 @@
+package aoc2026
+
+import (
+	"fmt"
+
+	"github.com/Thaaaii/aoc-go/2026/day1"
+)
+
+var dayChooser = map[int]func() [2]any{
+	1: day1.Solution,
+}
+
+func GetSolution(day int) [2]any {
+	if sol, ok := dayChooser[day]; ok {
+		return sol()
+	}
+
+	panic(fmt.Errorf("no solution for day %d found in map", day))
+}

@@ -6,10 +6,12 @@ import (
 	"time"
 
 	aoc2025 "github.com/Thaaaii/aoc-go/2025"
+	aoc2026 "github.com/Thaaaii/aoc-go/2026"
 )
 
 var YearChooser = map[int]func(int) [2]any{
 	2025: aoc2025.GetSolution,
+	2026: aoc2026.GetSolution,
 }
 
 func main() {
