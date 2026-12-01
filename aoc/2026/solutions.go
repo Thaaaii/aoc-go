@@ -3,7 +3,7 @@ package aoc2026
 import (
 	"fmt"
 
-	"github.com/Thaaaii/aoc-go/2026/day1"
+	"github.com/Thaaaii/aoc-go/aoc/2026/day1"
 )
 
 var dayChooser = map[int]func() [2]any{
