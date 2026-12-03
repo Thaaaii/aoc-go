@@ -4,10 +4,12 @@ import (
 	"fmt"
 
 	"github.com/Thaaaii/aoc-go/aoc/2026/day1"
+	"github.com/Thaaaii/aoc-go/aoc/2026/day2"
 )
 
 var dayChooser = map[int]func() [2]any{
 	1: day1.Solution,
+	2: day2.Solution,
 }
 
 func GetSolution(day int) [2]any {
