@@ -8,10 +8,10 @@ import (
 	"github.com/Thaaaii/aoc-go/pkg/file"
 )
 
-func Solution() [2]any {
+func Solution() ([2]any, error) {
 	buf, err := file.NewBuffer("aoc/2026/day4/input.txt")
 	if err != nil {
-		panic(err)
+		return [2]any{}, nil
 	}
 
 	barcodes := buf.ReadLines()
@@ -24,7 +24,7 @@ func Solution() [2]any {
 	joined := strings.Join(barcodes, "")
 	result2 := minOperationsForBarcode(joined)
 
-	return [2]any{result1, result2}
+	return [2]any{result1, result2}, nil
 }
 
 func minOperationsForBarcode(barcode string) int {

@@ -13,10 +13,10 @@ type itemCount struct {
 	count int
 }
 
-func Solution() [2]any {
+func Solution() ([2]any, error) {
 	buf, err := file.NewBuffer("aoc/2026/day1/input.txt")
 	if err != nil {
-		panic(err)
+		return [2]any{}, err
 	}
 
 	itemMap := make(map[int]*itemCount)
@@ -64,5 +64,5 @@ func Solution() [2]any {
 		result2 *= item.id
 	}
 
-	return [2]any{result1, result2}
+	return [2]any{result1, result2}, nil
 }

@@ -4,17 +4,17 @@ import (
 	"github.com/Thaaaii/aoc-go/pkg/file"
 )
 
-func Solution() [2]any {
+func Solution() ([2]any, error) {
 	buf, err := file.NewBuffer("aoc/2026/day3/input.txt")
 	if err != nil {
-		panic(err)
+		return [2]any{}, err
 	}
 
 	grid := buf.ReadLines()
 	result1 := solutionGridAlligned(grid)
 	result2 := solutionRotated(grid)
 
-	return [2]any{result1, result2}
+	return [2]any{result1, result2}, nil
 }
 
 func solutionGridAlligned(grid []string) int {

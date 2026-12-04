@@ -6,10 +6,10 @@ import (
 	"github.com/Thaaaii/aoc-go/pkg/file"
 )
 
-func Solution() [2]any {
+func Solution() ([2]any, error) {
 	buf, err := file.NewBuffer("aoc/2026/day2/input.txt")
 	if err != nil {
-		panic(err)
+		return [2]any{}, err
 	}
 
 	waypoints := buf.Bytes()
@@ -46,7 +46,7 @@ func Solution() [2]any {
 
 	result2 := distance(waypoints, colors)
 
-	return [2]any{result1, result2}
+	return [2]any{result1, result2}, nil
 }
 
 func distance(waypoints, colors []byte) int {
