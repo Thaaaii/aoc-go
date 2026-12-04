@@ -32,7 +32,7 @@ func (b *Buffer) ReadAll() string {
 }
 
 func (b *Buffer) ReadLines() []string {
-	return strings.Split(string(b.buffer), "\n")
+	return strings.Split(strings.TrimSpace(string(b.buffer)), "\n")
 }
 
 func (b *Buffer) Split(separator string) []string {
