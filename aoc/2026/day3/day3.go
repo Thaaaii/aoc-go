@@ -1,7 +1,7 @@
 package day3
 
 import (
-	"github.com/Thaaaii/aoc-go/util/file"
+	"github.com/Thaaaii/aoc-go/pkg/file"
 )
 
 func Solution() [2]any {

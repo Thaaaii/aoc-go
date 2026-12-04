@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strconv"
 
-	"github.com/Thaaaii/aoc-go/util/file"
+	"github.com/Thaaaii/aoc-go/pkg/file"
 )
 
 type itemCount struct {
