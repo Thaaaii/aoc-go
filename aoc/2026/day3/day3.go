@@ -46,7 +46,7 @@ func solutionRotated(grid []string) int {
 	result := 0
 	treePositions := make([]position, 0, 100)
 
-	// get all the tree positions on the map
+	// Get all the tree positions on the map.
 	for y, row := range grid {
 		for x, char := range row {
 			if char == '#' {
@@ -55,8 +55,8 @@ func solutionRotated(grid []string) int {
 		}
 	}
 
-	// invariant: we iterate through the map from top-down, left-right
-	// useful property to avoid double counting
+	// Invariant: we iterate through the map from top-down, left-right.
+	// Useful property to avoid double counting.
 	width := len(grid[0])
 	height := len(grid)
 	for i := range treePositions {
@@ -64,17 +64,18 @@ func solutionRotated(grid []string) int {
 			currentTree := treePositions[i]
 			oppositeTree := treePositions[j]
 
-			// perpendicular vector is (-dy, dx)
+			// Calculate direction vector of two opposite points.
 			dx := oppositeTree.x - currentTree.x
 			dy := oppositeTree.y - currentTree.y
 
-			// positions can only take integer values
+			// Position of corner can only take integer values as coordinates in the grid.
 			if (currentTree.x+oppositeTree.x-dy)%2 != 0 ||
 				(currentTree.y+oppositeTree.y+dx)%2 != 0 {
 				continue
 			}
 
-			// calculate missing positions
+			// Perpendicular vector counterclockwise is (-dy, dx), clockwise it is (dy, -dx).
+			// Calculate missing positions B (counterclockwise) and D (clockwise) from midpoint with half of the new directions.
 			posB := position{(currentTree.x + oppositeTree.x - dy) / 2, (currentTree.y + oppositeTree.y + dx) / 2}
 			posD := position{(currentTree.x + oppositeTree.x + dy) / 2, (currentTree.y + oppositeTree.y - dx) / 2}
 
@@ -84,7 +85,7 @@ func solutionRotated(grid []string) int {
 				continue
 			}
 
-			// If two corners share the top row, only keep the diagonal starting
+			// If two corners share the same y coordinate, only keep the diagonal starting
 			// at the leftmost one so that grid-aligned squares are counted once.
 			if (posB.y == currentTree.y && posB.x < currentTree.x) ||
 				(posD.y == currentTree.y && posD.x < currentTree.x) {
