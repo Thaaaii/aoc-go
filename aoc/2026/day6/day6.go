@@ -86,11 +86,7 @@ func middleLight(positions map[int]point.Point2D) (int, error) {
 func orient(positions map[int]point.Point2D) (map[int]point.Point2D, error) {
 	first := anchors[0]
 	for _, s := range latticeSymmetries {
-		translation := point.Point2D{
-			X: first.want.X - s.apply(positions[first.id]).X,
-			Y: first.want.Y - s.apply(positions[first.id]).Y,
-		}
-
+		translation := s.apply(positions[first.id]).Direction(first.want)
 		matches := true
 		for _, anchor := range anchors {
 			got := s.apply(positions[anchor.id]).Add(translation)
