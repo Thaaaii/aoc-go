@@ -1,7 +1,6 @@
 package day5
 
 import (
-	"errors"
 	"fmt"
 	"strconv"
 	"strings"
@@ -55,7 +54,7 @@ func parseOperation(op string) (operation, error) {
 	case octal:
 		return &octalOp{}, nil
 	default:
-		return nil, errors.New("invalid input while parsing operations")
+		return nil, fmt.Errorf("invalid input while parsing operations with type %d and value %s", firstTokenType, firstToken)
 	}
 }
 

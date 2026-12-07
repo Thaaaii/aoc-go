@@ -1,5 +1,9 @@
 package day5
 
+import (
+	"github.com/Thaaaii/aoc-go/pkg/ascii"
+)
+
 type tokenType int
 
 const (
@@ -14,15 +18,13 @@ const (
 )
 
 type operationReader struct {
-	input        string
-	readPosition int
-	position     int
-	ch           byte
+	reader *ascii.Reader
 }
 
 func newReader(input string) *operationReader {
-	r := &operationReader{input: input}
-	r.readChar()
+	r := &operationReader{
+		reader: ascii.NewReader(input),
+	}
 
 	return r
 }
@@ -31,19 +33,19 @@ func (r *operationReader) nextToken() (tokenType, string) {
 	var tType tokenType
 	var token string
 
-	switch r.ch {
+	switch r.reader.CurrentChar() {
 	case '*':
 		tType = multiplication
 	case '/':
 		tType = division
 	case '-':
-		r.readChar()
+		r.reader.ReadChar()
 		tType = transform
 	case 0:
 		tType = eof
 	default:
-		if isLetter(r.ch) {
-			word := r.readWord()
+		if ascii.IsLetter(r.reader.CurrentChar()) {
+			word := r.reader.ReadWord()
 			if word == "oct" {
 				tType = octal
 			} else if word == "bksp" {
@@ -51,49 +53,12 @@ func (r *operationReader) nextToken() (tokenType, string) {
 			}
 
 			return tType, word
-		} else if isDigit(r.ch) {
-			return number, r.readNumber()
+		} else if ascii.IsDigit(r.reader.CurrentChar()) {
+			return number, r.reader.ReadNumber()
 		}
 	}
 
-	r.readChar()
+	r.reader.ReadChar()
 
 	return tType, token
-}
-
-func (r *operationReader) readChar() {
-	if r.readPosition >= len(r.input) {
-		r.ch = 0
-	} else {
-		r.ch = r.input[r.readPosition]
-	}
-
-	r.position = r.readPosition
-	r.readPosition++
-}
-
-func (r *operationReader) readWord() string {
-	position := r.position
-	for isLetter(r.ch) {
-		r.readChar()
-	}
-
-	return r.input[position:r.position]
-}
-
-func (r *operationReader) readNumber() string {
-	position := r.position
-	for isDigit(r.ch) {
-		r.readChar()
-	}
-
-	return r.input[position:r.position]
-}
-
-func isLetter(ch byte) bool {
-	return 'a' <= ch && ch <= 'z' || 'A' <= ch && ch <= 'Z'
-}
-
-func isDigit(ch byte) bool {
-	return '0' <= ch && ch <= '9'
 }
