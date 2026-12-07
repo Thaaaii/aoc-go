@@ -17,15 +17,16 @@ var anchors = [...]targetAnchor{
 
 type symmetry [4]int
 
+// rotation, reflection operations
 var latticeSymmetries = [...]symmetry{
-	{1, 0, 0, 1},
-	{1, 0, 0, -1},
-	{-1, 0, 0, 1},
-	{-1, 0, 0, -1},
-	{0, 1, 1, 0},
-	{0, 1, -1, 0},
-	{0, -1, 1, 0},
-	{0, -1, -1, 0},
+	{1, 0, 0, 1},   // identity (x, y)
+	{0, -1, 1, 0},  // rotate 90° counter-clockwise (-y, x)
+	{-1, 0, 0, -1}, // rotate 180° (-x, -y)
+	{0, 1, -1, 0},  // rotate 270° counter-clockwise (y, -x)
+	{1, 0, 0, -1},  // reflect across x-axis (x, -y)
+	{-1, 0, 0, 1},  // reflect across y-axis (-x, y)
+	{0, 1, 1, 0},   // reflect across y = x (y, x)
+	{0, -1, -1, 0}, // reflect across y = -x (-y, -x)
 }
 
 func (s symmetry) apply(p point.Point2D) point.Point2D {
