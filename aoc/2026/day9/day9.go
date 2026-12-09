@@ -1,6 +1,8 @@
 package day9
 
 import (
+	"fmt"
+
 	"github.com/Thaaaii/aoc-go/pkg/file"
 )
 
@@ -15,13 +17,27 @@ func Solution() ([2]any, error) {
 		return [2]any{}, err
 	}
 
-	repairBoard(board)
+	if !repairBoard(board) {
+		return [2]any{}, fmt.Errorf("mainboard has contradictory trace connections")
+	}
+	result1 := calculateTime(board)
 
-	var total int64
+	repaired := completeBoard(board)
+	if repaired == nil {
+		return [2]any{}, fmt.Errorf("mainboard cannot form a single circuit")
+	}
+
+	result2 := calculateTime(repaired)
+
+	return [2]any{result1, result2}, nil
+}
+
+func calculateTime(board [][]byte) int {
+	var total int
 	for row, tiles := range board {
 		for col, tile := range tiles {
-			total += traces[tile].baseTime * (1 + int64(row) + 1000*int64(col))
+			total += traces[tile].baseTime * (1 + row + 1000*col)
 		}
 	}
-	return [2]any{total, nil}, nil
+	return total
 }

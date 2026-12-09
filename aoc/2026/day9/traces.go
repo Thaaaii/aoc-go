@@ -26,7 +26,7 @@ var directions = [...]direction{
 
 type trace struct {
 	openings openings
-	baseTime int64
+	baseTime int
 }
 
 var traces = map[byte]trace{
