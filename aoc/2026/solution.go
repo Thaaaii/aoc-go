@@ -5,6 +5,7 @@ import (
 
 	"github.com/Thaaaii/aoc-go/aoc/2026/day1"
 	"github.com/Thaaaii/aoc-go/aoc/2026/day10"
+	"github.com/Thaaaii/aoc-go/aoc/2026/day11"
 	"github.com/Thaaaii/aoc-go/aoc/2026/day2"
 	"github.com/Thaaaii/aoc-go/aoc/2026/day3"
 	"github.com/Thaaaii/aoc-go/aoc/2026/day4"
@@ -33,6 +34,7 @@ func NewChooser() solution.Days {
 			7:  day7.Solution,
 			9:  day9.Solution,
 			10: day10.Solution,
+			11: day11.Solution,
 		},
 	}
 }
