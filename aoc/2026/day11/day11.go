@@ -18,5 +18,10 @@ func Solution() ([2]any, error) {
 		return [2]any{}, err
 	}
 
-	return [2]any{result1}, nil
+	result2, err := locationsForItem(len(operations)-1, []accRange{{low: 2026, high: 2026}}, operations)
+	if err != nil {
+		return [2]any{}, err
+	}
+
+	return [2]any{result1, result2}, nil
 }
