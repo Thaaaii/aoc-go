@@ -1,4 +1,4 @@
-package point
+package coordinate
 
 type Point2D struct {
 	X int

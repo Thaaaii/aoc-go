@@ -5,12 +5,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Thaaaii/aoc-go/pkg/datastructures/point"
+	"github.com/Thaaaii/aoc-go/pkg/datastructures/coordinate"
 	"github.com/Thaaaii/aoc-go/pkg/math"
 )
 
 // directions go clockwise: east, south, west, north.
-var directions = [...]point.Point2D{
+var directions = [...]coordinate.Point2D{
 	{X: 1},
 	{Y: 1},
 	{X: -1},
@@ -65,17 +65,17 @@ func parseGraph(lines []string) (map[int][]int, error) {
 	return graph, nil
 }
 
-func layout(graph map[int][]int) (map[int]point.Point2D, error) {
-	positions := make(map[int]point.Point2D, len(graph))
-	occupied := make(map[point.Point2D]int, len(graph))
+func layout(graph map[int][]int) (map[int]coordinate.Point2D, error) {
+	positions := make(map[int]coordinate.Point2D, len(graph))
+	occupied := make(map[coordinate.Point2D]int, len(graph))
 	corner, err := findCorner(graph)
 	if err != nil {
 		return nil, err
 	}
 
 	first := graph[corner][0]
-	start := point.Point2D{}
-	firstPosition := point.Point2D{X: 1}
+	start := coordinate.Point2D{}
+	firstPosition := coordinate.Point2D{X: 1}
 
 	positions[corner] = start
 	positions[first] = firstPosition
@@ -106,8 +106,8 @@ func findCorner(graph map[int][]int) (int, error) {
 func traceBoundary(
 	graph map[int][]int,
 	corner, first int,
-	positions map[int]point.Point2D,
-	occupied map[point.Point2D]int,
+	positions map[int]coordinate.Point2D,
+	occupied map[coordinate.Point2D]int,
 ) error {
 	previous, current := corner, first
 	direction := 0
@@ -164,8 +164,8 @@ func nextBoundaryLight(graph map[int][]int, current, previous int) (int, error) 
 
 func fillInterior(
 	graph map[int][]int,
-	positions map[int]point.Point2D,
-	occupied map[point.Point2D]int,
+	positions map[int]coordinate.Point2D,
+	occupied map[coordinate.Point2D]int,
 ) error {
 	for len(positions) < len(graph) {
 		progress := false
@@ -197,10 +197,10 @@ func fillInterior(
 func fittingPositions(
 	graph map[int][]int,
 	id int,
-	positions map[int]point.Point2D,
-	occupied map[point.Point2D]int,
-) []point.Point2D {
-	assigned := make([]point.Point2D, 0, 4)
+	positions map[int]coordinate.Point2D,
+	occupied map[coordinate.Point2D]int,
+) []coordinate.Point2D {
+	assigned := make([]coordinate.Point2D, 0, 4)
 	for _, neighbour := range graph[id] {
 		if position, placed := positions[neighbour]; placed {
 			assigned = append(assigned, position)
@@ -213,7 +213,7 @@ func fittingPositions(
 		return nil
 	}
 
-	candidates := make([]point.Point2D, 0, 4)
+	candidates := make([]coordinate.Point2D, 0, 4)
 	for _, direction := range directions {
 		candidate := assigned[0].Add(direction)
 		if _, taken := occupied[candidate]; taken {

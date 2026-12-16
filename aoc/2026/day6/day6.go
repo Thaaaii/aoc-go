@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Thaaaii/aoc-go/pkg/datastructures/point"
+	"github.com/Thaaaii/aoc-go/pkg/datastructures/coordinate"
 	"github.com/Thaaaii/aoc-go/pkg/file"
 )
 
@@ -46,7 +46,7 @@ func Solution() ([2]any, error) {
 	return [2]any{middle, result2}, nil
 }
 
-func middleLight(positions map[int]point.Point2D) (int, error) {
+func middleLight(positions map[int]coordinate.Point2D) (int, error) {
 	minX, maxX := 0, 0
 	minY, maxY := 0, 0
 
@@ -69,7 +69,7 @@ func middleLight(positions map[int]point.Point2D) (int, error) {
 		return 0, fmt.Errorf("grid has no single middle light")
 	}
 
-	middle := point.Point2D{
+	middle := coordinate.Point2D{
 		X: (minX + maxX) / 2,
 		Y: (minY + maxY) / 2,
 	}
@@ -83,7 +83,7 @@ func middleLight(positions map[int]point.Point2D) (int, error) {
 	return 0, fmt.Errorf("no light at the middle position %v", middle)
 }
 
-func orient(positions map[int]point.Point2D) (map[int]point.Point2D, error) {
+func orient(positions map[int]coordinate.Point2D) (map[int]coordinate.Point2D, error) {
 	first := anchors[0]
 	for _, s := range latticeSymmetries {
 		translation := s.apply(positions[first.id]).Direction(first.want)
@@ -100,7 +100,7 @@ func orient(positions map[int]point.Point2D) (map[int]point.Point2D, error) {
 			continue
 		}
 
-		oriented := make(map[int]point.Point2D, len(positions))
+		oriented := make(map[int]coordinate.Point2D, len(positions))
 		for id, position := range positions {
 			oriented[id] = s.apply(position).Add(translation)
 		}

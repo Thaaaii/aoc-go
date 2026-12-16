@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/Thaaaii/aoc-go/pkg/datastructures/point"
+	"github.com/Thaaaii/aoc-go/pkg/datastructures/coordinate"
 	"github.com/zyedidia/generic/queue"
 )
 
@@ -28,11 +28,11 @@ func parseBoard(lines []string) ([][]byte, error) {
 }
 
 func repairBoard(board [][]byte) bool {
-	damagedTraces := queue.New[point.Point2D]()
+	damagedTraces := queue.New[coordinate.Point2D]()
 	for row, tiles := range board {
 		for col, tile := range tiles {
 			if tile == '.' {
-				damagedTraces.Enqueue(point.Point2D{X: col, Y: row})
+				damagedTraces.Enqueue(coordinate.Point2D{X: col, Y: row})
 			}
 		}
 	}
@@ -64,7 +64,7 @@ func repairBoard(board [][]byte) bool {
 	return true
 }
 
-func fittingTraces(board [][]byte, tile point.Point2D) []byte {
+func fittingTraces(board [][]byte, tile coordinate.Point2D) []byte {
 	var allowed, required openings
 	for _, direction := range directions {
 		neighbor := tile.Add(direction.offset)
@@ -98,7 +98,7 @@ func completeBoard(board [][]byte) [][]byte {
 		return nil
 	}
 
-	var next point.Point2D
+	var next coordinate.Point2D
 	var choices []byte
 	for row, tiles := range board {
 		for col, tile := range tiles {
@@ -107,7 +107,7 @@ func completeBoard(board [][]byte) [][]byte {
 				continue
 			}
 
-			position := point.Point2D{X: col, Y: row}
+			position := coordinate.Point2D{X: col, Y: row}
 			candidates := fittingTraces(board, position)
 			if len(candidates) == 0 {
 				return nil
@@ -145,12 +145,12 @@ func completeBoard(board [][]byte) [][]byte {
 // canConnect checks whether every trace can still belong to one circuit.
 // Verifies if the board is still resolvable.
 func canConnect(board [][]byte) bool {
-	var start point.Point2D
+	var start coordinate.Point2D
 	total := 0
 	for row, tiles := range board {
 		for col, tile := range tiles {
 			if tile != '#' {
-				start = point.Point2D{X: col, Y: row}
+				start = coordinate.Point2D{X: col, Y: row}
 				total++
 			}
 		}
@@ -163,7 +163,7 @@ func canConnect(board [][]byte) bool {
 	width := len(board[0])
 	visited := make([]bool, width*len(board))
 	visited[start.Y*width+start.X] = true
-	reachable := []point.Point2D{start}
+	reachable := []coordinate.Point2D{start}
 	for i := 0; i < len(reachable); i++ {
 		position := reachable[i]
 		currentTile := board[position.Y][position.X]
@@ -204,6 +204,6 @@ func canConnect(board [][]byte) bool {
 	return len(reachable) == total
 }
 
-func inBounds(board [][]byte, tile point.Point2D) bool {
+func inBounds(board [][]byte, tile coordinate.Point2D) bool {
 	return tile.Y >= 0 && tile.Y < len(board) && tile.X >= 0 && tile.X < len(board[tile.Y])
 }

@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/Thaaaii/aoc-go/pkg/datastructures/point"
+	"github.com/Thaaaii/aoc-go/pkg/datastructures/coordinate"
 	"gonum.org/v1/gonum/mat"
 )
 
@@ -108,7 +108,7 @@ func parseCoordinates(raw string) (int, int, error) {
 	return x, y, nil
 }
 
-func solveEquations(equations []equation, target string) (point.Point2D, error) {
+func solveEquations(equations []equation, target string) (coordinate.Point2D, error) {
 	indexes := make(map[string]int)
 	for _, eq := range equations {
 		for name := range eq.terms {
@@ -120,7 +120,7 @@ func solveEquations(equations []equation, target string) (point.Point2D, error) 
 
 	targetIndex, ok := indexes[target]
 	if !ok {
-		return point.Point2D{}, fmt.Errorf("location %q not found", target)
+		return coordinate.Point2D{}, fmt.Errorf("location %q not found", target)
 	}
 
 	rows := len(equations)
@@ -138,10 +138,10 @@ func solveEquations(equations []equation, target string) (point.Point2D, error) 
 
 	var solution mat.Dense
 	if err := solution.Solve(coefficients, rhs); err != nil {
-		return point.Point2D{}, fmt.Errorf("solve location equations: %w", err)
+		return coordinate.Point2D{}, fmt.Errorf("solve location equations: %w", err)
 	}
 
-	return point.Point2D{
+	return coordinate.Point2D{
 		X: int(math.Round(solution.At(targetIndex, 0))),
 		Y: int(math.Round(solution.At(targetIndex, 1))),
 	}, nil

@@ -3,11 +3,11 @@ package day10
 import (
 	"bytes"
 
-	"github.com/Thaaaii/aoc-go/pkg/datastructures/point"
+	"github.com/Thaaaii/aoc-go/pkg/datastructures/coordinate"
 	"github.com/Thaaaii/aoc-go/pkg/file"
 )
 
-var directions = [...]point.Point2D{
+var directions = [...]coordinate.Point2D{
 	{X: -1},
 	{X: 1},
 	{Y: -1},
@@ -25,18 +25,18 @@ func Solution() ([2]any, error) {
 	result1 := 1
 	for _, rawMaze := range mazes {
 		maze := bytes.Split(rawMaze, []byte("\n"))
-		start := make([]point.Point2D, 0)
+		start := make([]coordinate.Point2D, 0)
 		for y, row := range maze {
 			for x, col := range row {
 				if col == '@' {
-					start = append(start, point.Point2D{X: x, Y: y})
+					start = append(start, coordinate.Point2D{X: x, Y: y})
 				}
 			}
 		}
 
 		mazeResult := 0
 		for _, robot := range start {
-			visited := make(map[point.Point2D]struct{})
+			visited := make(map[coordinate.Point2D]struct{})
 			visited[robot] = struct{}{}
 			mazeResult += findShelter(maze, robot, 0, visited)
 		}
@@ -47,7 +47,7 @@ func Solution() ([2]any, error) {
 	return [2]any{result1}, nil
 }
 
-func findShelter(maze [][]byte, p point.Point2D, depth int, visited map[point.Point2D]struct{}) int {
+func findShelter(maze [][]byte, p coordinate.Point2D, depth int, visited map[coordinate.Point2D]struct{}) int {
 	if !inBounds(maze, p) {
 		return -1
 	}
@@ -76,6 +76,6 @@ func findShelter(maze [][]byte, p point.Point2D, depth int, visited map[point.Po
 	return -1
 }
 
-func inBounds(maze [][]byte, p point.Point2D) bool {
+func inBounds(maze [][]byte, p coordinate.Point2D) bool {
 	return p.Y >= 0 && p.Y < len(maze) && p.X >= 0 && p.X < len(maze[p.Y])
 }

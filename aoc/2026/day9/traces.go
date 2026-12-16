@@ -1,6 +1,6 @@
 package day9
 
-import "github.com/Thaaaii/aoc-go/pkg/datastructures/point"
+import "github.com/Thaaaii/aoc-go/pkg/datastructures/coordinate"
 
 type openings uint8
 
@@ -12,16 +12,16 @@ const (
 )
 
 type direction struct {
-	offset   point.Point2D
+	offset   coordinate.Point2D
 	outgoing openings
 	incoming openings
 }
 
 var directions = [...]direction{
-	{offset: point.Point2D{Y: -1}, outgoing: up, incoming: down},
-	{offset: point.Point2D{Y: 1}, outgoing: down, incoming: up},
-	{offset: point.Point2D{X: -1}, outgoing: left, incoming: right},
-	{offset: point.Point2D{X: 1}, outgoing: right, incoming: left},
+	{offset: coordinate.Point2D{Y: -1}, outgoing: up, incoming: down},
+	{offset: coordinate.Point2D{Y: 1}, outgoing: down, incoming: up},
+	{offset: coordinate.Point2D{X: -1}, outgoing: left, incoming: right},
+	{offset: coordinate.Point2D{X: 1}, outgoing: right, incoming: left},
 }
 
 type trace struct {
