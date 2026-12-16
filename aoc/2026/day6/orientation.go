@@ -6,13 +6,13 @@ import (
 
 type targetAnchor struct {
 	id   int
-	want coordinate.Point2D
+	want coordinate.Vec2D
 }
 
 var anchors = [...]targetAnchor{
-	{id: 1, want: coordinate.Point2D{X: 47, Y: 30}},
-	{id: 2, want: coordinate.Point2D{X: 29, Y: 59}},
-	{id: 3, want: coordinate.Point2D{X: 56, Y: 35}},
+	{id: 1, want: coordinate.Vec2D{X: 47, Y: 30}},
+	{id: 2, want: coordinate.Vec2D{X: 29, Y: 59}},
+	{id: 3, want: coordinate.Vec2D{X: 56, Y: 35}},
 }
 
 type symmetry [4]int
@@ -29,8 +29,8 @@ var latticeSymmetries = [...]symmetry{
 	{0, -1, -1, 0}, // reflect across y = -x (-y, -x)
 }
 
-func (s symmetry) apply(p coordinate.Point2D) coordinate.Point2D {
-	return coordinate.Point2D{
+func (s symmetry) apply(p coordinate.Vec2D) coordinate.Vec2D {
+	return coordinate.Vec2D{
 		X: s[0]*p.X + s[1]*p.Y,
 		Y: s[2]*p.X + s[3]*p.Y,
 	}

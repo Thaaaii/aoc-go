@@ -7,7 +7,7 @@ import (
 	"github.com/Thaaaii/aoc-go/pkg/file"
 )
 
-var directions = [...]coordinate.Point2D{
+var directions = [...]coordinate.Vec2D{
 	{X: -1},
 	{X: 1},
 	{Y: -1},
@@ -25,18 +25,18 @@ func Solution() ([2]any, error) {
 	result1 := 1
 	for _, rawMaze := range mazes {
 		maze := bytes.Split(rawMaze, []byte("\n"))
-		start := make([]coordinate.Point2D, 0)
+		start := make([]coordinate.Vec2D, 0)
 		for y, row := range maze {
 			for x, col := range row {
 				if col == '@' {
-					start = append(start, coordinate.Point2D{X: x, Y: y})
+					start = append(start, coordinate.Vec2D{X: x, Y: y})
 				}
 			}
 		}
 
 		mazeResult := 0
 		for _, robot := range start {
-			visited := make(map[coordinate.Point2D]struct{})
+			visited := make(map[coordinate.Vec2D]struct{})
 			visited[robot] = struct{}{}
 			mazeResult += findShelter(maze, robot, 0, visited)
 		}
@@ -47,7 +47,7 @@ func Solution() ([2]any, error) {
 	return [2]any{result1}, nil
 }
 
-func findShelter(maze [][]byte, p coordinate.Point2D, depth int, visited map[coordinate.Point2D]struct{}) int {
+func findShelter(maze [][]byte, p coordinate.Vec2D, depth int, visited map[coordinate.Vec2D]struct{}) int {
 	if !inBounds(maze, p) {
 		return -1
 	}
@@ -76,6 +76,6 @@ func findShelter(maze [][]byte, p coordinate.Point2D, depth int, visited map[coo
 	return -1
 }
 
-func inBounds(maze [][]byte, p coordinate.Point2D) bool {
+func inBounds(maze [][]byte, p coordinate.Vec2D) bool {
 	return p.Y >= 0 && p.Y < len(maze) && p.X >= 0 && p.X < len(maze[p.Y])
 }

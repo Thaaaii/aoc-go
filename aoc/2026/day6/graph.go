@@ -10,7 +10,7 @@ import (
 )
 
 // directions go clockwise: east, south, west, north.
-var directions = [...]coordinate.Point2D{
+var directions = [...]coordinate.Vec2D{
 	{X: 1},
 	{Y: 1},
 	{X: -1},
@@ -65,17 +65,17 @@ func parseGraph(lines []string) (map[int][]int, error) {
 	return graph, nil
 }
 
-func layout(graph map[int][]int) (map[int]coordinate.Point2D, error) {
-	positions := make(map[int]coordinate.Point2D, len(graph))
-	occupied := make(map[coordinate.Point2D]int, len(graph))
+func layout(graph map[int][]int) (map[int]coordinate.Vec2D, error) {
+	positions := make(map[int]coordinate.Vec2D, len(graph))
+	occupied := make(map[coordinate.Vec2D]int, len(graph))
 	corner, err := findCorner(graph)
 	if err != nil {
 		return nil, err
 	}
 
 	first := graph[corner][0]
-	start := coordinate.Point2D{}
-	firstPosition := coordinate.Point2D{X: 1}
+	start := coordinate.Vec2D{}
+	firstPosition := coordinate.Vec2D{X: 1}
 
 	positions[corner] = start
 	positions[first] = firstPosition
@@ -106,8 +106,8 @@ func findCorner(graph map[int][]int) (int, error) {
 func traceBoundary(
 	graph map[int][]int,
 	corner, first int,
-	positions map[int]coordinate.Point2D,
-	occupied map[coordinate.Point2D]int,
+	positions map[int]coordinate.Vec2D,
+	occupied map[coordinate.Vec2D]int,
 ) error {
 	previous, current := corner, first
 	direction := 0
@@ -164,8 +164,8 @@ func nextBoundaryLight(graph map[int][]int, current, previous int) (int, error) 
 
 func fillInterior(
 	graph map[int][]int,
-	positions map[int]coordinate.Point2D,
-	occupied map[coordinate.Point2D]int,
+	positions map[int]coordinate.Vec2D,
+	occupied map[coordinate.Vec2D]int,
 ) error {
 	for len(positions) < len(graph) {
 		progress := false
@@ -197,10 +197,10 @@ func fillInterior(
 func fittingPositions(
 	graph map[int][]int,
 	id int,
-	positions map[int]coordinate.Point2D,
-	occupied map[coordinate.Point2D]int,
-) []coordinate.Point2D {
-	assigned := make([]coordinate.Point2D, 0, 4)
+	positions map[int]coordinate.Vec2D,
+	occupied map[coordinate.Vec2D]int,
+) []coordinate.Vec2D {
+	assigned := make([]coordinate.Vec2D, 0, 4)
 	for _, neighbour := range graph[id] {
 		if position, placed := positions[neighbour]; placed {
 			assigned = append(assigned, position)
@@ -213,7 +213,7 @@ func fittingPositions(
 		return nil
 	}
 
-	candidates := make([]coordinate.Point2D, 0, 4)
+	candidates := make([]coordinate.Vec2D, 0, 4)
 	for _, direction := range directions {
 		candidate := assigned[0].Add(direction)
 		if _, taken := occupied[candidate]; taken {

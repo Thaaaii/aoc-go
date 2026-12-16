@@ -12,16 +12,16 @@ const (
 )
 
 type direction struct {
-	offset   coordinate.Point2D
+	offset   coordinate.Vec2D
 	outgoing openings
 	incoming openings
 }
 
 var directions = [...]direction{
-	{offset: coordinate.Point2D{Y: -1}, outgoing: up, incoming: down},
-	{offset: coordinate.Point2D{Y: 1}, outgoing: down, incoming: up},
-	{offset: coordinate.Point2D{X: -1}, outgoing: left, incoming: right},
-	{offset: coordinate.Point2D{X: 1}, outgoing: right, incoming: left},
+	{offset: coordinate.Vec2D{Y: -1}, outgoing: up, incoming: down},
+	{offset: coordinate.Vec2D{Y: 1}, outgoing: down, incoming: up},
+	{offset: coordinate.Vec2D{X: -1}, outgoing: left, incoming: right},
+	{offset: coordinate.Vec2D{X: 1}, outgoing: right, incoming: left},
 }
 
 type trace struct {

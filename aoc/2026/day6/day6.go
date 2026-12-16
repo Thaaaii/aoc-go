@@ -46,7 +46,7 @@ func Solution() ([2]any, error) {
 	return [2]any{middle, result2}, nil
 }
 
-func middleLight(positions map[int]coordinate.Point2D) (int, error) {
+func middleLight(positions map[int]coordinate.Vec2D) (int, error) {
 	minX, maxX := 0, 0
 	minY, maxY := 0, 0
 
@@ -69,7 +69,7 @@ func middleLight(positions map[int]coordinate.Point2D) (int, error) {
 		return 0, fmt.Errorf("grid has no single middle light")
 	}
 
-	middle := coordinate.Point2D{
+	middle := coordinate.Vec2D{
 		X: (minX + maxX) / 2,
 		Y: (minY + maxY) / 2,
 	}
@@ -83,7 +83,7 @@ func middleLight(positions map[int]coordinate.Point2D) (int, error) {
 	return 0, fmt.Errorf("no light at the middle position %v", middle)
 }
 
-func orient(positions map[int]coordinate.Point2D) (map[int]coordinate.Point2D, error) {
+func orient(positions map[int]coordinate.Vec2D) (map[int]coordinate.Vec2D, error) {
 	first := anchors[0]
 	for _, s := range latticeSymmetries {
 		translation := s.apply(positions[first.id]).Direction(first.want)
@@ -100,7 +100,7 @@ func orient(positions map[int]coordinate.Point2D) (map[int]coordinate.Point2D, e
 			continue
 		}
 
-		oriented := make(map[int]coordinate.Point2D, len(positions))
+		oriented := make(map[int]coordinate.Vec2D, len(positions))
 		for id, position := range positions {
 			oriented[id] = s.apply(position).Add(translation)
 		}

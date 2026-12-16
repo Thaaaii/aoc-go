@@ -108,7 +108,7 @@ func parseCoordinates(raw string) (int, int, error) {
 	return x, y, nil
 }
 
-func solveEquations(equations []equation, target string) (coordinate.Point2D, error) {
+func solveEquations(equations []equation, target string) (coordinate.Vec2D, error) {
 	indexes := make(map[string]int)
 	for _, eq := range equations {
 		for name := range eq.terms {
@@ -120,7 +120,7 @@ func solveEquations(equations []equation, target string) (coordinate.Point2D, er
 
 	targetIndex, ok := indexes[target]
 	if !ok {
-		return coordinate.Point2D{}, fmt.Errorf("location %q not found", target)
+		return coordinate.Vec2D{}, fmt.Errorf("location %q not found", target)
 	}
 
 	rows := len(equations)
@@ -138,10 +138,10 @@ func solveEquations(equations []equation, target string) (coordinate.Point2D, er
 
 	var solution mat.Dense
 	if err := solution.Solve(coefficients, rhs); err != nil {
-		return coordinate.Point2D{}, fmt.Errorf("solve location equations: %w", err)
+		return coordinate.Vec2D{}, fmt.Errorf("solve location equations: %w", err)
 	}
 
-	return coordinate.Point2D{
+	return coordinate.Vec2D{
 		X: int(math.Round(solution.At(targetIndex, 0))),
 		Y: int(math.Round(solution.At(targetIndex, 1))),
 	}, nil
