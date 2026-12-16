@@ -2,7 +2,7 @@ package day8
 
 import (
 	"fmt"
-	"slices"
+	"math"
 	"strconv"
 	"strings"
 
@@ -20,7 +20,7 @@ func Solution() ([2]any, error) {
 		return [2]any{}, fmt.Errorf("input line count is %d and not 3", len(lines))
 	}
 
-	startSequence := []byte(strings.Split(lines[0], ": ")[1])
+	seed := strings.Split(lines[0], ": ")[1]
 	passwordStartRaw := strings.Split(lines[1], ": ")[1]
 	passwordLengthRaw := strings.Split(lines[2], ": ")[1]
 
@@ -28,29 +28,55 @@ func Solution() ([2]any, error) {
 	if err != nil {
 		return [2]any{}, err
 	}
-	passwordStart-- // 0 index slice access
 
 	passwordLength, err := strconv.Atoi(passwordLengthRaw)
 	if err != nil {
 		return [2]any{}, err
 	}
 
-	result1 := getPassword(passwordStart, passwordLength, startSequence)
+	result1 := password(seed, passwordStart, passwordLength)
+	result2 := password(seed, passwordStart+100_000_000_000_000, passwordLength)
 
-	return [2]any{result1}, nil
+	return [2]any{result1, result2}, nil
 }
-func getPassword(passwordStart, passwordLength int, startSequence []byte) string {
-	sequence := make([]byte, 0, passwordStart+passwordLength)
-	sequence = append(sequence, startSequence...)
 
-	step := 0
-	minLength := passwordLength + passwordStart
-	for len(sequence) < minLength {
-		stepSequence := slices.Clone(sequence[step : 1+step+step])
-		slices.Reverse(stepSequence)
-		sequence = append(sequence, stepSequence...)
-		step++
+func lengthAfter(seedLen, step int) int {
+	return seedLen + step*(step+1)/2
+}
+
+func stepForPosition(seedLen, pos int) int {
+	if pos <= seedLen {
+		return 0
 	}
 
-	return string(sequence[passwordStart : passwordStart+passwordLength])
+	// Direct calculation via pq-formula for quadratic equations.
+	step := int(math.Ceil(math.Sqrt(0.25+2*float64(pos-seedLen)) - 0.5))
+
+	// Correct the estimate at step boundaries if floating-point rounding moved it.
+	if lengthAfter(seedLen, step) < pos {
+		step++
+	} else if lengthAfter(seedLen, step-1) >= pos {
+		step--
+	}
+
+	return step
+}
+
+func password(seed string, start, size int) string {
+	seedLen := len(seed)
+	result := make([]byte, size)
+
+	for i := range result {
+		pos := start + i
+		for pos > seedLen {
+			step := stepForPosition(seedLen, pos)
+			firstAdded := lengthAfter(seedLen, step-1) + 1
+			offset := pos - firstAdded
+			pos = 2*step - 1 - offset
+		}
+
+		result[i] = seed[pos-1]
+	}
+
+	return string(result)
 }
